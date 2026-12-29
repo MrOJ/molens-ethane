@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080f1e" />
+    <link rel="icon" href="data:," />
+    <title>MOLENS · 乙烷构象实验室</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          viewBox="0 0 42 42"
+          width="38"
+          height="38"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.1"
+        >
+          <ellipse cx="21" cy="21" rx="9" ry="20" transform="rotate(40 21 21)" />
+          <ellipse cx="21" cy="21" rx="9" ry="20" transform="rotate(-40 21 21)" />
+          <circle cx="21" cy="21" r="3" fill="currentColor" />
+          <circle cx="34" cy="8" r="3" fill="#98f6df" /></svg
+        >MOLENS
+      </div>
+      <div class="brandtext">分子构象实验室</div>
+      <nav>
+        <button id="guide" data-icon="book">引导实验</button
+        ><button id="help" data-icon="help" aria-label="操作说明"></button
+        ><button id="full" data-icon="full" aria-label="全屏"></button>
+      </nav>
+    </header>
+    <main>
+      <section class="stage panel" aria-label="三维分子模型">
+        <div id="space">
+          <canvas id="model" aria-label="乙烷可交互三维模型"></canvas>
+          <div id="tags"></div>
+        </div>
+        <div class="headline">
+          <div class="eyebrow">ETHANE</div>
+          <h1>乙烷 <span>C₂H₆</span></h1>
+        </div>
+        <div class="modes group">
+          <button id="ball" data-icon="ball">球棍</button
+          ><button id="fill" data-icon="fill">空间填充</button>
+        </div>
+        <div class="legend">
+          <span><i></i>碳 C</span><span><i></i>氢 H</span><span><i></i>化学键</span>
+        </div>
+        <div class="viewbar group">
+          <button data-icon="cube" id="free">自由</button
+          ><button data-icon="axis" id="axial">轴向</button
+          ><button data-icon="side" id="side">侧面</button> <em></em
+          ><button data-icon="spin" id="spin" aria-label="镜头自转"></button
+          ><button id="numbers" data-icon="tag" aria-label="原子编号"></button
+          ><button id="reset" data-icon="reset" aria-label="全部复位"></button>
+        </div>
+        <div class="hint" id="hint">拖动旋转　·　滚轮缩放　·　点击原子查看详情</div>
+        <div id="selected" hidden>
+          <span id="atomInfo"></span><button id="clear" data-icon="close" aria-label="取消选择"></button>
+        </div>
+        <div id="fallback" hidden>此浏览器无法创建 WebGL 2 场景，请启用硬件加速后重新打开。</div>
+      </section>
+      <aside class="panel">
+        <div class="cardhead">
+          <h2>纽曼投影</h2>
+          <button id="swap" data-icon="swap" aria-label="切换观察端">
+            <span id="direction">C1 → C2</span>
+          </button>
+        </div>
+        <div class="projection">
+          <svg id="diagram" viewBox="-150 -150 300 300" aria-label="沿碳碳键观察的纽曼投影"></svg>
+        </div>
+        <div class="keys"><button id="near"></button><button id="far"></button></div>
+        <div class="stats">
+          <div class="line">
+            <h2>当前构象</h2>
+            <b id="phase"></b>
+          </div>
+          <p id="explain"></p>
+          <div class="metrics">
+            <span>二面角 <strong id="torsion"></strong></span><span>原子 <strong>8</strong></span
+            ><span>化学键 <strong>7</strong></span>
+          </div>
+        </div>
+      </aside>
+      <section class="transport panel">
+        <div class="caption">
+          <h2>C–C 键旋转</h2>
+          <output id="angle" for="rot"></output>
+          <div class="presets">
+            <button id="eclipse"><i></i>重叠式</button><button id="stagger"><i></i>交叉式</button>
+          </div>
+        </div>
+        <div class="track">
+          <div class="ticks" id="ticks"></div>
+          <input
+            type="range"
+            min="0"
+            max="360"
+            step="1"
+            value="60"
+            id="rot"
+            aria-label="碳碳键旋转角度"
+          />
+          <div id="marks"></div>
+        </div>
+        <div class="playback">
+          <button id="play" data-icon="play">自动演示</button
+          ><button id="speed" title="调整演示速度">1×</button
+          ><button id="minus" aria-label="减一度" data-icon="minus"></button
+          ><button id="plus" aria-label="加一度" data-icon="plus"></button>
+        </div>
+      </section>
+    </main>
+    <section id="lesson" hidden>
+      <div class="line">
+        <b id="progress"></b><button id="exitLab" data-icon="close" aria-label="关闭实验"></button>
+      </div>
+      <div class="line"><span id="instruction"></span><button id="next">下一步</button></div>
+    </section>
+    <dialog id="manual">
+      <div class="line">
+        <h2>操作说明</h2>
+        <button id="closeHelp" data-icon="close" aria-label="关闭说明"></button>
+      </div>
+      <h3>观察模型</h3>
+      <p>
+        拖动旋转镜头，滚轮或双指缩放。自由、轴向、侧面切换视角。镜头自转不会改变分子构象。编号键显示原子编号，复位键恢复初始设置。
+      </p>
+      <h3>改变构象</h3>
+      <p>
+        拖动刻度或按 ± 微调。拖动松开时距 60° 倍数不超过 2° 会吸附。自动演示转动 C2
+        端，速度键循环切换。旋转从 C1 看向 C2 顺时针计量，H1–C1–C2–H4 二面角按 (−180°, 180°] 显示。
+      </p>
+      <h3>读懂投影</h3>
+      <p>
+        青色键从前碳中心伸出，橙色键从后碳圆周伸出。内、外两圈 H
+        标记仅为方便点选。切换观察端可查看另一侧，点图例可选碳，点 H
+        可选氢。键长为教学理想值，球体大小为显示示意。
+      </p>
+    </dialog>
+  </body>
+</html>
