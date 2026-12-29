@@ -1,0 +1,61 @@
+$ node --version
+v26.13.1
+
+$ npm --version
+11.20.0
+
+$ npm ci --no-audit --no-fund
+
+added 53 packages in 1s
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+$ npm run build
+
+> molens-ethane@1.0.0 build
+> tsc --noEmit && vite build && node bundle.mjs
+
+vite v7.3.1 building client environment for production...
+transforming...
+✓ 11 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  6.10 kB │ gzip:   2.36 kB
+dist/assets/index-BXdYFN5q.js  515.04 kB │ gzip: 132.16 kB
+✓ built in 316ms
+Offline HTML 522181 bytes
+
+$ npm test
+
+> molens-ethane@1.0.0 test
+> vitest run && node tests/check.mjs
+
+
+ RUN  v4.0.18 /private<clean-root>/reference
+
+ ✓ tests/geometry.test.ts (5 tests) 50ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  11:43:49
+   Duration  149ms (transform 14ms, setup 0ms, import 19ms, tests 50ms, environment 0ms)
+
+Input verified: 8 atoms, 7 bonds
+
+$ npm run test:e2e
+
+> molens-ethane@1.0.0 test:e2e
+> node tests/browser.mjs
+
+Input verified: 8 atoms, 7 bonds
+1440 FPS 60 frames 186
+Geometry PASS {"positions":37,"projectedMarkers":444,"maxRelativeError":4.904965322793942e-13,"maxAngleErrorDeg":8.254055501311086e-7,"closure":2.517045603456734e-16}
+Bidirectional selection PASS 8/8
+Views, controls and 4 lessons PASS
+1920 FPS 60 frames 186
+1024 FPS 60 frames 186
+390 FPS 60 frames 186
+Offline browser PASS 4 viewports

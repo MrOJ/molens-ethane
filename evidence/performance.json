@@ -1,0 +1,49 @@
+{
+  "browser": "159.0.8154.113",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "touch": false,
+      "whitePixels": 19412,
+      "fps": 60,
+      "frames": 186,
+      "intervalMs": 3083.2,
+      "errors": [],
+      "requests": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "touch": false,
+      "whitePixels": 30623,
+      "fps": 60,
+      "frames": 186,
+      "intervalMs": 3083.2000000000003,
+      "errors": [],
+      "requests": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "touch": true,
+      "whitePixels": 15498,
+      "fps": 60,
+      "frames": 186,
+      "intervalMs": 3083.1,
+      "errors": [],
+      "requests": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "whitePixels": 6601,
+      "fps": 60,
+      "frames": 186,
+      "intervalMs": 3083.2999999999997,
+      "errors": [],
+      "requests": []
+    }
+  ]
+}

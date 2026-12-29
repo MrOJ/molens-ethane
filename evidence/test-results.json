@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "command": "node --version",
+      "exit": 0
+    },
+    {
+      "command": "npm --version",
+      "exit": 0
+    },
+    {
+      "command": "npm ci --no-audit --no-fund",
+      "exit": 0
+    },
+    {
+      "command": "npm run build",
+      "exit": 0
+    },
+    {
+      "command": "npm test",
+      "exit": 0
+    },
+    {
+      "command": "npm run test:e2e",
+      "exit": 0
+    }
+  ],
+  "htmlSHA256": "46dc7839ce0914e2a26d75edad1040d15b1c8b1af02d4efe16cfbee732a920d9"
+}

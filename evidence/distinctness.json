@@ -1,0 +1,23 @@
+{
+  "method": "SHA-256 exact file match. 2 local earlier projects only. No platform-wide claim.",
+  "otherFiles": 76,
+  "inputs": {
+    "brief.md": "f4cbc3b0beb938b5202747ca8c56a3a241240bdfa60ee39b7d5f6d9a01679ac8",
+    "inputs/bonds.json": "2b3eea8dbc673aaaa7eb5651386dd7f48d50bb4809e4158a4c64c433e63bf883",
+    "inputs/conformations.json": "49d9ec15ea2db09f8260da79b6061372c294e65212b67beb4d54382e387dc823",
+    "inputs/interface-design.svg": "36481707531726e523dcafc00718b7d9151b67d21683d0aeadad2c351ceabd65",
+    "inputs/molecular-design.svg": "c694483e6f9bd605ac8ca0827eb3af54b8e08fc2a33c0daeaaaf7f4b04f9ec07",
+    "inputs/molecule.json": "ec5b803dc692092b73fb32d7e744a93e2f191afe70c6475aab4efd557f2746e6",
+    "inputs/newman-reference.svg": "57795d3d2c37e18238d495ae97bf3e8a4fdcf3db45955cf68bce01334ef2ce38",
+    "reference/dist/index.html": "46dc7839ce0914e2a26d75edad1040d15b1c8b1af02d4efe16cfbee732a920d9",
+    "reference/index.html": "e38cfe67366a477e84d181babce68114ec25feeb294023765cab471e1a9a04d0",
+    "reference/src/geometry.ts": "3e5c1e83e807db029c09e62b2a2e2e4d031e241f3fd3ea1ee17b6ffdfa4840c1",
+    "reference/src/main.ts": "5d6d75b5a562ec2b8b548acc9a0f515895618a12b4b8616414721c5d809b8c4a",
+    "reference/src/scene.ts": "efb419fe72b8b5dcbc9db47a0b885ac4257c173120d4e6880ba6d2cec3d19f72",
+    "reference/src/style.css": "e06e9638c1c9ec66f5b2323e760743ec551c1685f763bc992768b8c4cdbdc8be",
+    "reference/tests/browser.mjs": "b30eb4f1d398cd429cbe1b8f95ba9d32ef978b648017aac0edf12eca48b2f1fe",
+    "reference/tests/check.mjs": "c19a8a3b5739391ad3c2cd0dd9e1d705f78d6d7038a7c489031d12c5505e493e",
+    "reference/tests/geometry.test.ts": "90c96813c04b455bf9983d8269409a88af7a25ef1baae960ddd0ed217da0651d"
+  },
+  "matches": []
+}
